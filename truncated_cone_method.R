@@ -323,9 +323,3 @@ combined_results$interval_width <-
 
 # View results
 print(combined_results)
-
-
-write_xlsx(combined_results, "C:/Users/reese/OneDrive/Desktop/Research Project/Body mass.xlsx")
-
-
-
