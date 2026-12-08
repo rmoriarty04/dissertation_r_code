@@ -6,8 +6,8 @@ library(dplyr)
 library(ggplot2)
 library(writexl)
 
-SESE_morph <- read.csv("Reference_seals.csv")
-study_data <- read.csv("Morph_SES.csv")
+SESE_morph <- read.csv("Body Mass/Reference_seals.csv")
+study_data <- read.csv("Body Mass/Morph_SES.csv")
 
 
 ## Calculate Morphometric Body Mass
@@ -302,6 +302,7 @@ for (i in 1:B) {
 
 combined_results <- data.frame(
   animal = study_data$animal_field_id,
+  sighting_id = study_data$sighting_id,
   
   # Mean estimated mass across bootstrap models
   estimated_mass = colMeans(bootstrap_fits),
@@ -310,7 +311,6 @@ combined_results <- data.frame(
   lower_95 = apply(
     bootstrap_predictions, 2, quantile, probs = 0.025
   ),
-  
   # Upper 95% prediction limit 
   upper_95 = apply(
     bootstrap_predictions, 2, quantile, probs = 0.975
@@ -323,3 +323,9 @@ combined_results$interval_width <-
 
 # View results
 print(combined_results)
+
+
+write_xlsx(combined_results, "Body Mass/Estimated body mass.xlsx")
+
+
+
